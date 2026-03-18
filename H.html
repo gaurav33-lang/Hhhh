@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LEGACY MUSEUM • Heroes & Martyrs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Special+Elite&display=swap');
+
+    body {
+      font-family: 'Special Elite', serif;
+      background: #111111;
+      color: #d4c9a8;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .vintage-title { font-family: 'Press Start 2P', cursive; }
+    .retro-mono { font-family: 'VT323', monospace; }
+
+    .museum-bg {
+      background: linear-gradient(rgba(17,17,17,0.95), rgba(17,17,17,0.95)),
+                  repeating-linear-gradient(45deg, #1a1a1a 0, #1a1a1a 10px, #111111 10px, #111111 20px);
+    }
+
+    .aged-paper {
+      background: linear-gradient(135deg, #f0e6d2 0%, #e0d4b8 50%, #d0c2a0 100%);
+      box-shadow: inset 0 0 50px rgba(180,140,60,0.25);
+      border: 10px solid #8b6f47;
+    }
+
+    .card {
+      transition: all 0.5s ease;
+      border: 4px solid #8b6f47;
+      background: linear-gradient(#1e1a16, #2a241e);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .pixel-portrait {
+      width: 100%;
+      height: 220px;
+      background: #000;
+      image-rendering: pixelated;
+      border-bottom: 8px solid #c19a6b;
+    }
+  </style>
+</head>
+<body class="museum-bg min-h-screen">
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/24/02-32-39-278_140k.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="toggleMusic()" class="fixed top-6 right-6 z-50 text-4xl text-[#c19a6b]">
+    <i id="musicIcon" class="fa-solid fa-volume-high"></i>
+  </button>
+
+  <nav class="fixed top-0 w-full bg-[#1e1a16]/90 z-50 border-b border-[#8b6f47]">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <h1 class="vintage-title text-3xl text-[#c19a6b]">LEGACY</h1>
+      <div class="flex gap-8 text-sm tracking-widest">
+        <a href="#home" class="hover:text-[#c19a6b]">HOME</a>
+        <a href="#heroes" class="hover:text-[#c19a6b]">GALLERY</a>
+        <a href="#about" class="hover:text-[#c19a6b]">ABOUT</a>
+        <a href="#vision" class="hover:text-[#c19a6b]">VISION</a>
+        <a href="#contact" class="hover:text-[#c19a6b]">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="museum-bg h-screen flex items-center justify-center">
+    <div class="text-center px-6">
+      <h2 class="vintage-title text-6xl md:text-8xl text-[#c19a6b] mb-8 tracking-wider">THE UNCOVERED TRUTH</h2>
+      <p class="text-2xl text-[#8b6f47] mb-12">80s Vintage Tribute to Heroes & Martyrs</p>
+      <button onclick="speakWelcome()" class="bg-[#2a241e] border-4 border-[#c19a6b] px-12 py-6 text-2xl font-bold text-[#c19a6b] hover:bg-[#c19a6b] hover:text-[#1e1a16]">
+        ENTER MUSEUM
+      </button>
+    </div>
+  </section>
+
+  <section id="heroes" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="vintage-title text-5xl text-center text-[#c19a6b] mb-16">Heroes & Martyrs</h3>
+      <div class="flex flex-wrap gap-4 justify-center mb-12" id="countryTabs"></div>
+      <div id="heroesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8"></div>
+    </div>
+  </section>
+
+  <section id="about" class="py-24 bg-[#1e1a16]">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h3 class="vintage-title text-5xl text-[#c19a6b] mb-12">About Us</h3>
+      <div class="aged-paper p-12 rounded-xl text-lg leading-relaxed">
+        <p>This digital museum was created by me, Gaurav Kunwar — a young student from Nepal learning about cyber security and deeply interested in farming.</p>
+        <p class="mt-6">I wanted to honor our great heroes and martyrs who sacrificed everything for freedom, unity, and justice. Their stories deserve to be remembered forever.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h3 class="vintage-title text-5xl text-[#c19a6b] mb-12">Our Vision</h3>
+      <div class="aged-paper p-12 rounded-xl text-lg leading-relaxed">
+        <p>We remember every hero who gave their life so that we could live in freedom and dignity today.</p>
+        <p class="mt-6">Their courage and sacrifice built the world we know. This museum keeps their memory alive for the next generation.</p>
+        <p class="mt-6">May their legacy inspire us to live with honor, unity, and purpose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-24 bg-[#1e1a16]">
+    <div class="max-w-3xl mx-auto px-6">
+      <h3 class="vintage-title text-5xl text-center text-[#c19a6b] mb-12">Get In Touch</h3>
+      <form onsubmit="handleSubmit(event)" class="aged-paper p-12 rounded-xl">
+        <input type="text" placeholder="Your Name" required class="w-full bg-transparent border-b-2 border-[#c19a6b] py-4 text-lg outline-none mb-6">
+        <input type="email" placeholder="Your Email" required class="w-full bg-transparent border-b-2 border-[#c19a6b] py-4 text-lg outline-none mb-6">
+        <textarea placeholder="Message or suggestions..." rows="5" required class="w-full bg-transparent border-b-2 border-[#c19a6b] py-4 text-lg outline-none mb-6"></textarea>
+        <button type="submit" class="w-full bg-[#c19a6b] text-[#1e1a16] py-5 text-xl font-bold hover:bg-[#8b6f47]">SEND</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-[#0d0d0d] py-12 text-center text-[#8b6f47]">
+    Made with respect in Nepal • Copyright reserved 2026 © Gaurav Kunwar
+  </footer>
+
+  <div id="heroModal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-[9999] p-6">
+    <div class="aged-paper max-w-4xl w-full border-8 border-[#8b6f47] overflow-hidden relative">
+      <button onclick="closeModal()" class="absolute top-6 right-6 text-5xl text-[#c19a6b]">✕</button>
+      <canvas id="modalCanvas" class="w-full h-80 bg-black"></canvas>
+      <div class="p-12">
+        <h2 id="modalName" class="vintage-title text-5xl text-[#c19a6b] mb-6"></h2>
+        <div id="modalDesc" class="text-lg leading-relaxed mb-8"></div>
+        <p id="modalQuote" class="italic text-2xl text-[#8b6f47]"></p>
+        <button onclick="speakHeroDesc()" class="mt-8 flex items-center gap-3 text-[#c19a6b] text-xl">
+          <i class="fa-solid fa-volume-high"></i> Listen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    function toggleMusic() {
+      bgMusic.paused ? bgMusic.play() : bgMusic.pause();
+    }
+
+    function speak(text) {
+      speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.pitch = 0.7;
+      msg.rate = 0.95;
+      speechSynthesis.speak(msg);
+    }
+
+    function speakWelcome() {
+      speak("Welcome to the uncovered truth.");
+    }
+
+    function speakHeroDesc() {
+      const desc = document.getElementById('modalDesc').textContent;
+      if (desc) speak(desc);
+    }
+
+    let currentCountry = "Nepal";
+
+    function generateCountryTabs() {
+      const container = document.getElementById('countryTabs');
+      container.innerHTML = '';
+      Object.keys(heroesData).forEach(country => {
+        const isActive = country === currentCountry;
+        const btn = document.createElement('button');
+        btn.className = `px-8 py-4 rounded-full text-lg transition-all border-2 border-[#8b6f47] ${isActive ? 'bg-[#c19a6b] text-[#1e1a16]' : 'hover:bg-[#8b6f47] text-[#c19a6b]'}`;
+        btn.textContent = country;
+        btn.onclick = () => {
+          currentCountry = country;
+          generateCountryTabs();
+          generateHeroes();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function generateHeroes() {
+      const container = document.getElementById('heroesGrid');
+      container.innerHTML = '';
+      const heroes = heroesData[currentCountry] || [];
+      heroes.forEach(hero => {
+        const card = document.createElement('div');
+        card.className = 'card rounded-xl overflow-hidden cursor-pointer relative';
+        card.innerHTML = `
+          <canvas class="pixel-portrait w-full" width="200" height="220"></canvas>
+          <div class="p-6">
+            <h4 class="vintage-title text-2xl text-[#c19a6b] mb-2">${hero.name}</h4>
+            <p class="text-[#8b6f47] text-sm">Click to read story</p>
+          </div>
+          <button onclick="event.stopPropagation(); speak('${hero.desc.replace(/'/g, "\\'")}')" class="absolute top-4 right-4 text-[#c19a6b] text-2xl hover:text-[#8b6f47]">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        `;
+        card.onclick = () => showHeroModal(currentCountry, hero.name);
+        container.appendChild(card);
+
+        // Draw pixel art on canvas
+        const canvas = card.querySelector('canvas');
+        drawPixelPortrait(canvas, hero.name);
+      });
+    }
+
+    function drawPixelPortrait(canvas, name) {
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(0, 0, 200, 220);
+
+      // Head
+      ctx.fillStyle = '#f0d0b0';
+      ctx.fillRect(60, 40, 80, 80);
+
+      // Eyes
+      ctx.fillStyle = '#111';
+      ctx.fillRect(75, 65, 12, 12);
+      ctx.fillRect(113, 65, 12, 12);
+
+      // Mouth / mustache
+      ctx.fillStyle = '#222';
+      ctx.fillRect(78, 95, 44, 6);
+
+      // Hair / hat / special feature based on name
+      if (name.includes("Gandhi")) {
+        ctx.fillStyle = '#ddd';
+        ctx.fillRect(55, 35, 90, 20); // bald + glasses
+      } else if (name.includes("Bhagat") || name.includes("Singh")) {
+        ctx.fillStyle = '#333';
+        ctx.fillRect(55, 35, 90, 25); // cap
+      } else if (name.includes("Shah") || name.includes("King")) {
+        ctx.fillStyle = '#ffd700';
+        ctx.fillRect(55, 28, 90, 15); // crown
+      } else if (name.includes("Rani") || name.includes("Queen")) {
+        ctx.fillStyle = '#ffd700';
+        ctx.fillRect(55, 30, 90, 12); // crown
+      } else {
+        ctx.fillStyle = '#333';
+        ctx.fillRect(55, 35, 90, 22); // hair
+      }
+
+      // Simple neck
+      ctx.fillStyle = '#f0d0b0';
+      ctx.fillRect(75, 115, 50, 20);
+    }
+
+    function showHeroModal(country, name) {
+      const hero = heroesData[country].find(h => h.name === name);
+      if (!hero) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 300;
+      canvas.height = 300;
+      drawPixelPortrait(canvas, name);
+
+      document.getElementById('modalPortrait').innerHTML = '';
+      document.getElementById('modalPortrait').appendChild(canvas);
+
+      document.getElementById('modalName').textContent = hero.name;
+      document.getElementById('modalDesc').textContent = hero.desc;
+      document.getElementById('modalQuote').textContent = `"${hero.quote}"`;
+
+      document.getElementById('heroModal').classList.remove('hidden');
+      document.getElementById('heroModal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('heroModal').classList.add('hidden');
+      document.getElementById('heroModal').classList.remove('flex');
+      speechSynthesis.cancel();
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("Thank you! Your message has been received. We will reply soon.\nSuggestions for new heroes or countries are welcome!");
+      e.target.reset();
+    }
+
+    const heroesData = {
+      "Nepal": [
+        { name: "Prithvi Narayan Shah", desc: "Founder king of unified Nepal. Led military campaigns and diplomacy to bring fragmented kingdoms together. Created strong central government and promoted harmony. Died in 1775.", quote: "Nepal is a garden of four varnas." },
+        { name: "Bhimsen Thapa", desc: "First Prime Minister. Modernized army and administration. Protected Nepal from foreign threats. Imprisoned and died in exile.", quote: "We shall never bow." },
+        { name: "Balbhadra Kunwar", desc: "Brave Gorkhali captain. Defended Nalapani fort with few soldiers against British. Showed unmatched bravery.", quote: "We fight till the last drop." },
+        { name: "Amar Singh Thapa", desc: "Great general. Expanded territories. Strengthened defenses. Took his life after territorial losses.", quote: "Victory or death." },
+        { name: "Laxmi Prasad Devkota", desc: "Mahakavi. Greatest poet. Wrote Muna Madan. Criticized caste system. Created timeless literature.", quote: "Literature is the mirror." }
+      ],
+      "India": [
+        { name: "Mahatma Gandhi", desc: "Led non-violent independence movement. Salt March and Quit India. Promoted truth and unity. Assassinated in 1948.", quote: "Be the change." },
+        { name: "Bhagat Singh", desc: "Revolutionary. Bombed assembly. Wrote for socialism. Hanged at 23.", quote: "Bombs do not make revolution." },
+        { name: "Subhas Chandra Bose", desc: "Formed Azad Hind Fauj. Sought armed freedom. Gave 'Give me blood'. Died in plane crash.", quote: "Give me blood." },
+        { name: "Sardar Patel", desc: "Iron Man. Unified 562 states. Built modern India. Died from overwork.", quote: "Remember you are Indian." },
+        { name: "Rani Lakshmibai", desc: "Queen of Jhansi. Fought in 1857 Revolt. Refused to surrender. Died in battle.", quote: "I shall not surrender." }
+      ],
+      "USA": [
+        { name: "Martin Luther King Jr.", desc: "Civil rights leader. 'I Have a Dream' speech. Non-violent protests. Nobel Peace Prize. Assassinated 1968.", quote: "I have a dream." },
+        { name: "Abraham Lincoln", desc: "Led through Civil War. Emancipation Proclamation. Preserved Union. Assassinated 1865.", quote: "Government of the people." },
+        { name: "George Washington", desc: "First President. Led Revolutionary War. Set democratic precedents.", quote: "Liberty and justice." },
+        { name: "Harriet Tubman", desc: "Escaped slavery. Led Underground Railroad. Freed hundreds.", quote: "Every great dream begins." },
+        { name: "Rosa Parks", desc: "Refused bus seat. Sparked Montgomery Boycott. Mother of civil rights.", quote: "I was tired of giving in." }
+      ],
+      "South Africa": [
+        { name: "Nelson Mandela", desc: "Fought apartheid. 27 years in prison. First black president. Nobel Peace Prize.", quote: "It always seems impossible." },
+        { name: "Desmond Tutu", desc: "Bishop and activist. Nobel Peace Prize. Chaired Truth Commission.", quote: "Neutral in injustice." },
+        { name: "Steve Biko", desc: "Black Consciousness founder. Died in police custody.", quote: "Mind of the oppressed." },
+        { name: "Albert Luthuli", desc: "ANC president. Nobel Peace Prize 1960.", quote: "Road to freedom." },
+        { name: "Chris Hani", desc: "Anti-apartheid leader. Assassinated 1993.", quote: "The struggle continues." }
+      ],
+      "United Kingdom": [
+        { name: "Winston Churchill", desc: "WWII Prime Minister. Led Britain against Nazis.", quote: "We shall never surrender." },
+        { name: "Queen Elizabeth II", desc: "Longest-reigning monarch. Symbol of stability.", quote: "I dedicate my life." },
+        { name: "William Shakespeare", desc: "Greatest playwright. Wrote Hamlet and Romeo & Juliet.", quote: "All the world's a stage." },
+        { name: "Florence Nightingale", desc: "Founder of modern nursing. Crimean War hero.", quote: "I never gave any excuse." },
+        { name: "Isaac Newton", desc: "Discovered gravity and laws of motion.", quote: "Standing on the shoulders of giants." }
+      ]
+    };
+
+    window.onload = function() {
+      generateCountryTabs();
+      generateHeroes();
+      setTimeout(speakWelcome, 1500);
+      bgMusic.volume = 0.22;
+      bgMusic.play().catch(() => {});
+    };
+  </script>
+</body>
+          </html>
